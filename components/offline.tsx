@@ -38,7 +38,7 @@ export function OfflineBanner({ stale, at }: { stale?: boolean; at?: number | nu
   if (online && !stale) return null;
   const when = at ? new Date(at).toLocaleString([], { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) : null;
   return (
-    <div className="offline-banner" role="status">
+    <div className="mb-4 rounded-lg border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm text-amber-800 dark:text-amber-300" role="status">
       Offline{when ? <> — showing last updated data from <strong>{when}</strong></> : " — showing cached data where available"}.
       Manual Mode keeps working fully offline.
     </div>
