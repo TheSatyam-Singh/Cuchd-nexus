@@ -582,6 +582,28 @@ export function parseAttendance(html: string) {
   };
 }
 
+
+/** Upcoming events from StudentHome.aspx: header-driven table whose
+ *  headers mention event/title + date. No table -> empty, never invented. */
+export function parseEvents(html: string) {
+  const tables = extractTables(html);
+  const table = tables.find(t => {
+    const head = (t[0] || []).join(" ").toLowerCase();
+    return /(event|title)/.test(head) && /date/.test(head) && !/query|subject|fee/.test(head);
+  });
+  if (!table) return [] as { title: string; date: string; venue: string; tag: string }[];
+  const head = table[0].map(h => h.toLowerCase());
+  const col = (...names: string[]) => head.findIndex(h => names.some(n => h.includes(n)));
+  const ti = Math.max(0, col("event", "title")), di = col("date"), vi = col("venue", "location"), gi = col("type", "tag", "category");
+  const seen = new Set<string>(); const out: { title: string; date: string; venue: string; tag: string }[] = [];
+  for (const row of table.slice(1)) {
+    const title = (row[ti] || "").trim(); if (!title) continue;
+    const ev = { title, date: di >= 0 ? (row[di] || "").trim() : "", venue: vi >= 0 ? (row[vi] || "").trim() : "", tag: gi >= 0 ? (row[gi] || "").trim() : "" };
+    const key = ev.title + "|" + ev.date; if (seen.has(key)) continue; seen.add(key); out.push(ev);
+  }
+  return out;
+}
+
 export function parseHome(html: string) {
   const text = stripTags(html);
   const cgpa = num(text.match(/Current CGPA[^0-9]*([0-9]+\.[0-9]+)/i)?.[1]);
@@ -604,7 +626,7 @@ export function parseHome(html: string) {
       eCode: pick(lv, "e.code", "ecode"), name: pick(lv, "name"), designation: pick(lv, "designation"),
       contactNo: pick(lv, "contact"), email: pick(lv, "email"), department: "", cabin: "", officeHours: "",
     },
-    queries,
+    queries, upcomingEvents: parseEvents(html),
     queryCategories: queryOptions.categories.length ? queryOptions.categories : DEFAULT_QUERY_CATEGORIES,
     queryTypes: queryOptions.types.length ? queryOptions.types : DEFAULT_QUERY_TYPES,
   };
