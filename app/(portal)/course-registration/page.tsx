@@ -1,4 +1,5 @@
 "use client";
+import { Label } from "@/components/ui/label";
 import { useState } from "react";
 import { PageHead } from "@/components/chrome";
 const COURSES = [
@@ -17,18 +18,18 @@ export default function CourseRegistrationPage() {
   return (<>
     <PageHead title="Course Registration" sub="Select courses for the upcoming semester." />
     <div style={{ maxWidth: 720 }}>
-      {msg && <div className="success" role="status">{msg}</div>}
+      {msg && <div className="mb-4 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-700 dark:text-emerald-400" role="status">{msg}</div>}
       {COURSES.map(([code, name, cr]) => (
-        <label className="check-row" key={code}>
+        <Label className="flex items-center gap-2 text-sm" key={code}>
           <input type="checkbox" checked={picked.includes(code)} onChange={e => setPicked(p => e.target.checked ? [...p, code] : p.filter(x => x !== code))} />
-          <span style={{ flex: 1 }}><strong>{code}</strong> · {name}</span><span className="badge">{cr} credits</span>
-        </label>
+          <span style={{ flex: 1 }}><strong>{code}</strong> · {name}</span><span className="inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold bg-secondary text-secondary-foreground">{cr} credits</span>
+        </Label>
       ))}
-      <div className="row spread wrap" style={{ marginTop: 16 }}>
-        <span className="muted">{picked.length} courses · {credits} credits selected</span>
-        <button className="btn primary" onClick={submit} disabled={picked.length === 0}>Register Courses</button>
+      <div className="flex items-center gap-3 justify-between flex-wrap" style={{ marginTop: 16 }}>
+        <span className="text-muted-foreground">{picked.length} courses · {credits} credits selected</span>
+        <button className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 h-9 px-4 py-2 border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground !bg-primary !text-primary-foreground shadow hover:!bg-primary/90 border-transparent" onClick={submit} disabled={picked.length === 0}>Register Courses</button>
       </div>
-      <p className="muted small" style={{ marginTop: 12 }}>Local draft only — nothing is sent to the real portal.</p>
+      <p className="text-muted-foreground text-sm" style={{ marginTop: 12 }}>Local draft only — nothing is sent to the real portal.</p>
     </div>
   </>);
 }

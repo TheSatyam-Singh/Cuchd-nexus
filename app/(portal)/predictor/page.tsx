@@ -25,10 +25,10 @@ export default function PredictorPage() {
   return (<>
     <PageHead title="Attendance Predictor" sub="How many classes you can miss — and how many you must attend — to stay at your target." />
     <OfflineBanner stale={stale} at={at} />
-    {error && <div className="error" role="alert">{error}</div>}
-    {!subjects && !error && <div className="card"><p className="muted" style={{ margin: 0 }}>Loading attendance…</p></div>}
+    {error && <div className="mb-4 rounded-lg border border-destructive/50 bg-destructive/10 px-4 py-3 text-sm text-destructive" role="alert">{error}</div>}
+    {!subjects && !error && <div className="rounded-xl border bg-card text-card-foreground shadow p-6"><p className="text-muted-foreground" style={{ margin: 0 }}>Loading attendance…</p></div>}
     {subjects && <>
-      <p className="muted small mb">Source: live portal data · Prefer your own numbers? Use Manual Mode — prediction works there too, fully offline.</p>
+      <p className="text-muted-foreground text-sm mb-4">Source: live portal data · Prefer your own numbers? Use Manual Mode — prediction works there too, fully offline.</p>
       <PredictorPanel subjects={subjects} />
     </>}
   </>);

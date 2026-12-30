@@ -1,3 +1,4 @@
+import { Table, TableHeader, TableBody, TableFooter, TableHead, TableRow, TableCell } from "@/components/ui/table";
 import { PageHead } from "@/components/chrome";
 import { PortalForm } from "@/components/portal-form";
 import { getInternshipNoc } from "@/lib/upstream";
@@ -20,32 +21,32 @@ export default async function InternshipNocPage() {
   const categoryOptions = data.options.internshipCategory.length ? data.options.internshipCategory : ["Academic Internship", "Industrial Internship"];
   const orgOptions = data.options.organisationType.length ? data.options.organisationType : ["Private Company", "Public Sector / PSU", "Startup", "NGO", "Research Institute", "Hospital / Clinical"];
   return (<>
-    <p className="small muted" style={{ margin: "0 0 8px" }}>Academics › Internship › Apply Internship NOC</p>
+    <p className="text-sm text-muted-foreground" style={{ margin: "0 0 8px" }}>Academics › Internship › Apply Internship NOC</p>
     <PageHead title="Apply Internship NOC" sub="No Objection Certificate application for your internship." />
     <p style={{ margin: "0 0 16px" }}>
-      <span className={`badge ${data.source === "real" && !data.error ? "blue" : ""}`}>
+      <span className={`inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold bg-secondary text-secondary-foreground ${data.source === "real" && !data.error ? "" : ""}}`}>
         {data.source === "real" && !data.error ? "Live data · students.cuchd.in" : "Not loaded — sign in"}
       </span>
     </p>
-    {data.error && <div className="error" role="alert" style={{ marginBottom: 16 }}>{data.error}</div>}
+    {data.error && <div className="mb-4 rounded-lg border border-destructive/50 bg-destructive/10 px-4 py-3 text-sm text-destructive" role="alert" style={{ marginBottom: 16 }}>{data.error}</div>}
 
     {data.applications.rows.length > 0 && (
-      <div className="card" style={{ marginBottom: 20, padding: 8 }}>
+      <div className="rounded-xl border bg-card text-card-foreground shadow p-6" style={{ marginBottom: 20, padding: 8 }}>
         <h3 style={{ margin: "12px 12px 4px" }}>Your Internship NOC applications</h3>
-        <div className="table-wrap">
-          <table>
-            <thead><tr>{data.applications.headers.map((h, i) => <th key={i}>{h}</th>)}</tr></thead>
-            <tbody>
+        <div className="relative w-full overflow-x-auto">
+          <Table>
+            <TableHeader><TableRow>{data.applications.headers.map((h, i) => <TableHead key={i}>{h}</TableHead>)}</TableRow></TableHeader>
+            <TableBody>
               {data.applications.rows.map((row, i) => (
-                <tr key={i}>{data.applications.headers.map((_, j) => <td key={j}>{row[j] || "—"}</td>)}</tr>
+                <TableRow key={i}>{data.applications.headers.map((_, j) => <TableCell key={j}>{row[j] || "—"}</TableCell>)}</TableRow>
               ))}
-            </tbody>
-          </table>
+            </TableBody>
+          </Table>
         </div>
       </div>
     )}
 
-    <div className="card" style={{ maxWidth: 680 }}>
+    <div className="rounded-xl border bg-card text-card-foreground shadow p-6" style={{ maxWidth: 680 }}>
       <PortalForm endpoint="/api/portal/internship-noc" submitLabel="Submit" fields={[
         { name: "name", label: "Name", defaultValue: p.name, readOnly: true },
         { name: "uid", label: "UID", defaultValue: p.uid, readOnly: true },
@@ -68,7 +69,7 @@ export default async function InternshipNocPage() {
         { name: "joiningLetter", label: "Joining Letter", type: "file", accept: ".pdf,.jpg,.jpeg,.png", hint: "PDF, JPG or PNG, maximum 200KB." },
       ]} />
     </div>
-    <p className="muted small mt">
+    <p className="text-muted-foreground text-sm mt-4">
       Prefill and application history load live from the portal in local real mode.
       Submitting here only saves a local draft — nothing is sent to students.cuchd.in.
     </p>

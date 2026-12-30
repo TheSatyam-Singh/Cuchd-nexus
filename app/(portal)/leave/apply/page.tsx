@@ -3,7 +3,7 @@ import { PortalForm } from "@/components/portal-form";
 export default function ApplyLeavePage() {
   return (<>
     <PageHead title="Apply Leave" sub="Submit a leave application for approval." />
-    <div className="card" style={{ maxWidth: 640 }}>
+    <div className="rounded-xl border bg-card text-card-foreground shadow p-6" style={{ maxWidth: 640 }}>
       <PortalForm endpoint="/api/portal/leave" submitLabel="Apply Leave" fields={[
         { name: "type", label: "Leave Type", type: "select", options: ["Home Leave", "Medical Leave", "Personal Leave", "Duty Leave"], required: true },
         { name: "from", label: "From Date", type: "date", required: true },

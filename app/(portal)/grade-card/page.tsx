@@ -1,3 +1,4 @@
+import { Table, TableHeader, TableBody, TableFooter, TableHead, TableRow, TableCell } from "@/components/ui/table";
 import { PageHead } from "@/components/chrome";
 import { getResults, getProfile } from "@/lib/upstream";
 import { resultsPayload } from "@/lib/data";
@@ -22,23 +23,23 @@ export default async function GradeCardPage() {
   return (<>
     <PageHead title="Grade Card" sub={[sem?.semester ? `Semester ${sem.semester}` : "", program, uid].filter(Boolean).join(" · ")} />
     <p style={{ margin: "0 0 16px" }}>
-      <span className={`badge ${live ? "blue" : ""}`}>
+      <span className={`inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold bg-secondary text-secondary-foreground ${live ? "" : ""}}`}>
         {live ? "Live data · students.cuchd.in" : "Not loaded — sign in"}
       </span>
     </p>
-    {r.error && <div className="error" role="alert" style={{ marginBottom: 16 }}>{r.error}</div>}
+    {r.error && <div className="mb-4 rounded-lg border border-destructive/50 bg-destructive/10 px-4 py-3 text-sm text-destructive" role="alert" style={{ marginBottom: 16 }}>{r.error}</div>}
     {sem ? (<>
-      <div className="grid c3 mb">
-        <div className="card"><div className="stat-label">SGPA{sem.semester ? ` (Sem ${sem.semester})` : ""}</div><div className="stat-value">{fmt(sem.sgpa)}</div>{sem.sgpaSource === "computed" && <p className="muted small">computed from grades</p>}</div>
-        <div className="card"><div className="stat-label">CGPA</div><div className="stat-value">{fmt(r.cgpa)}</div></div>
-        <div className="card"><div className="stat-label">Credits Earned</div><div className="stat-value">{sem.credits}</div></div>
+      <div className="grid gap-4 md:grid-cols-3 mb-4">
+        <div className="rounded-xl border bg-card text-card-foreground shadow p-6"><div className="text-sm font-medium text-muted-foreground">SGPA{sem.semester ? ` (Sem ${sem.semester})` : ""}</div><div className="mt-1 text-2xl font-bold tracking-tight tabular-nums">{fmt(sem.sgpa)}</div>{sem.sgpaSource === "computed" && <p className="text-muted-foreground text-sm">computed from grades</p>}</div>
+        <div className="rounded-xl border bg-card text-card-foreground shadow p-6"><div className="text-sm font-medium text-muted-foreground">CGPA</div><div className="mt-1 text-2xl font-bold tracking-tight tabular-nums">{fmt(r.cgpa)}</div></div>
+        <div className="rounded-xl border bg-card text-card-foreground shadow p-6"><div className="text-sm font-medium text-muted-foreground">Credits Earned</div><div className="mt-1 text-2xl font-bold tracking-tight tabular-nums">{sem.credits}</div></div>
       </div>
-      <div className="card table-wrap" style={{ padding: 6 }}><table>
-        <thead><tr><th>Subject Code</th><th>Subject Name</th><th>Grade</th><th>Credits</th></tr></thead>
-        <tbody>{sem.subjects.map((s: any, i: number) => <tr key={`${s.code}-${i}`}><td>{s.code || "—"}</td><td>{s.subject || "—"}</td><td>{s.grade ? <span className="badge blue">{s.grade}</span> : "—"}</td><td>{s.credits || "—"}</td></tr>)}</tbody>
-      </table></div>
+      <div className="rounded-xl border bg-card text-card-foreground shadow p-6 relative w-full overflow-x-auto" style={{ padding: 6 }}><Table>
+        <TableHeader><TableRow><TableHead>Subject Code</TableHead><TableHead>Subject Name</TableHead><TableHead>Grade</TableHead><TableHead>Credits</TableHead></TableRow></TableHeader>
+        <TableBody>{sem.subjects.map((s: any, i: number) => <TableRow key={`${s.code}-${i}`}><TableCell>{s.code || "—"}</TableCell><TableCell>{s.subject || "—"}</TableCell><TableCell>{s.grade ? <span className="inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold bg-secondary text-secondary-foreground">{s.grade}</span> : "—"}</TableCell><TableCell>{s.credits || "—"}</TableCell></TableRow>)}</TableBody>
+      </Table></div>
     </>) : (
-      <div className="card"><p className="muted" style={{ margin: 0 }}>
+      <div className="rounded-xl border bg-card text-card-foreground shadow p-6"><p className="text-muted-foreground" style={{ margin: 0 }}>
         No grade card{live ? " found on your CU portal result page yet" : " to show"}.
       </p></div>
     )}
