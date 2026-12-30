@@ -1,13 +1,23 @@
 # CU Nexus
 
-A new frontend for the Chandigarh University student portal
-(students.cuchd.in / CUIMS), in an original Facebook-inspired design
-language: blue (#1877F2) primary, grey (#F0F2F5) canvas, white rounded
-cards, fixed top navbar with search + center tabs, left nav with circular
-icon chips, center feed, right rail (shortcuts/notices), stories-style
-quick-link circles, post-style notice cards, reaction-style stat chips,
-FB-style dark mode (#18191A / #242526), mobile bottom tab bar, skeleton
-loaders. No Facebook logos, assets or trademarks.
+A Next.js (App Router + TypeScript) rebuild of the Chandigarh University
+student portal (students.cuchd.in / CUIMS) with **exactly the CUIMS
+structure, section names and order**, rendered in the **Vercel design
+language using shadcn/ui components only** (`components/ui/*`: button,
+card, input, label, table, tabs, badge, avatar, dropdown-menu, dialog,
+sheet, separator, skeleton, progress, select, textarea, switch, tooltip,
+breadcrumb, command palette, alert, sonner toast, scroll-area). Black/white
+neutral theme with CSS variables, Inter typography, dark mode, ⌘K command
+palette over every section, notifications dropdown, sidebar navigation
+(all 25 CUIMS sections with exact submenu names), mobile sheet drawer +
+bottom nav, skeleton loading, attendance progress rings/bars, SGPA chart.
+
+Student Home mirrors CUIMS exactly: Current CGPA / Current Semester /
+Pending Fee / Notifications cards, My Course & Attendance table, Mentor
+Details (E.Code, Name, Designation, Contact No, Email Id), My Question Or
+Queries (New Query + Query History), Upcoming Events, quick-link cards
+(Important Links, Student Facilitation, Anti Ragging, CU LMS, My University
+Email), footer with Report a Bug / helpline links.
 
 ## Real login only — no demo
 

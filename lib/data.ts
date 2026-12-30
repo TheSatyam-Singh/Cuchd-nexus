@@ -68,7 +68,7 @@ export function homeData(session: Session) {
       mentor: home.mentor, queries: home.queries,
       queryCategories: home.queryCategories,
       queryTypes: home.queryTypes,
-      upcomingEvents: [],
+      upcomingEvents: home.upcomingEvents || [],
     };
   }, () => getHome(session.uid));
 }
@@ -335,7 +335,7 @@ export async function homePayload(session: Session | null) {
         : att.subjects.map(x => ({ subjectCode: x.code, subjectName: x.subject, present: x.attended, total: x.total, dutyLeave: x.dutyLeave, eligiblePercent: x.eligiblePercent })),
       mentor: home.mentor, queries: home.queries,
       queryCategories: home.queryCategories, queryTypes: home.queryTypes,
-      upcomingEvents: [], source: "real" as const, error: "",
+      upcomingEvents: home.upcomingEvents || [], source: "real" as const, error: "",
     };
   } catch (e: any) {
     const expired = e instanceof SessionExpiredError || e?.code === "SESSION_EXPIRED";

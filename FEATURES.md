@@ -1,14 +1,35 @@
 # CU Nexus — Features
 
+## 2026-12-30 — shadcn/ui + Vercel design rebuild (exact CUIMS structure)
+- UI rebuilt entirely on shadcn/ui (`components.json`, Tailwind 3 +
+  tailwindcss-animate, CSS-variable neutral theme, Inter): 24 components in
+  `components/ui/` (button, card, input, label, table, tabs, badge, avatar,
+  dropdown-menu, dialog, sheet, separator, skeleton, progress, select,
+  textarea, switch, tooltip, breadcrumb, command, alert, sonner,
+  scroll-area). All Facebook-style CSS/classes removed (grep-clean).
+- Structure mirrors students.cuchd.in exactly: login User Id → NEXT →
+  password + CU's own captcha → LOGIN → Landing Page → Student Home;
+  home cards (Current CGPA, Current Semester, Pending Fee, Notifications),
+  My Course & Attendance, Mentor Details, My Question Or Queries,
+  Upcoming Events (new header-driven `parseEvents`), quick-link cards,
+  footer helpline/Report a Bug; all 25 sections in exact order/names.
+- Dynamic: ⌘K command palette + global search, notifications dropdown,
+  live clock/next-class Today view, attendance progress rings/bars, SGPA
+  chart, skeleton loading, fade-up transitions, dark mode, responsive
+  sidebar/sheet drawer/bottom nav, sonner toasts on form drafts.
+- Zero demo/fabricated data (grep-verified): every page renders real
+  parsed ASPX data (`source:"real"`) or a clean honest empty state.
+  Login unchanged: UID + password + original CU captcha relay, password
+  never stored, encrypted upstream session, public-deployment guard.
+- Verified: `npm run build` green; detached server on port 3300;
+  unauthenticated `/login` 200 (CUIMS login copy + captcha relay UI),
+  `/dashboard`/`/today`/`/portal/*` 307 → login, data APIs 401,
+  `/api/auth/captcha` real-mode. No CU login attempted.
+
+
 ## 2026-12-30 — Initial build
-- New project (Next.js App Router + TypeScript) with an original
-  Facebook-inspired design language: #1877F2 blue, #F0F2F5 canvas,
-  white rounded cards, top navbar (logo/search/center tabs/icons/avatar),
-  left sidebar with circular icon chips (all 25 CU sections + submenus,
-  collapsible), center feed, right rail (shortcuts + live notices +
-  quick links), stories quick-link circles, post-style notice cards,
-  reaction stat chips, dark mode #18191A/#242526, mobile bottom tab bar,
-  responsive desktop/tablet/mobile, skeleton loaders, hover states.
+- New project (Next.js App Router + TypeScript); UI superseded same day
+  by the shadcn/ui + Vercel design rebuild above.
 - **No demo mode** (user correction): login is UID + password + the
   original students.cuchd.in captcha relayed byte-for-byte for the user
   to type; no app captcha, no one-tap entry, no fabricated data anywhere
@@ -28,7 +49,7 @@
   Public-deployment guard: real login refused on Vercel production.
 - Live ASPX parsers reused/adapted: home/notifications/queries/mentor,
   attendance, timetable, profile, accounts/fees/receipts, results,
-  internship NOC. Collegia-style tools restyled: attendance predictor,
+  internship NOC. Collegia-style tools: attendance predictor,
   Today view, CGPA calculator/analytics, manual mode, offline cache.
 - Verified: build green; synthetic login-error classification tests pass
   (6/6) + WebForms field parsing; unauthenticated curl: /login 200 with
