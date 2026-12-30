@@ -74,57 +74,57 @@ export default function TodayPage() {
   return (<>
     <PageHead title="Today" sub={`${todayName} · ${now.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })} · ${source === "manual" ? "your manual timetable" : source === "real" ? "live portal timetable" : "portal timetable (sign in to load)"}`} />
     <OfflineBanner stale={stale} at={at} />
-    {error && <div className="error" role="alert">{error} <Link href="/manual" style={{ textDecoration: "underline" }}>Open Manual Mode</Link></div>}
+    {error && <div className="mb-4 rounded-lg border border-destructive/50 bg-destructive/10 px-4 py-3 text-sm text-destructive" role="alert">{error} <Link href="/manual" style={{ textDecoration: "underline" }}>Open Manual Mode</Link></div>}
 
     {days && (
-      <div className="card mb" aria-live="polite">
+      <div className="rounded-xl border bg-card text-card-foreground shadow p-6 mb-4" aria-live="polite">
         {current ? <>
-          <div className="stat-label">Happening now</div>
-          <div className="stat-value" style={{ fontSize: 24 }}>{current.subject}</div>
-          <p className="muted" style={{ margin: 0 }}>{current.start}–{current.end}{current.room ? ` · ${current.room}` : ""}{current.faculty ? ` · ${current.faculty}` : ""}
+          <div className="text-sm font-medium text-muted-foreground">Happening now</div>
+          <div className="mt-1 text-2xl font-bold tracking-tight tabular-nums" style={{ fontSize: 24 }}>{current.subject}</div>
+          <p className="text-muted-foreground" style={{ margin: 0 }}>{current.start}–{current.end}{current.room ? ` · ${current.room}` : ""}{current.faculty ? ` · ${current.faculty}` : ""}
             {toMin(current.end) !== null && <> · ends {fmtCountdown((toMin(current.end) as number) - nowMin)}</>}</p>
         </> : nextToday ? <>
-          <div className="stat-label">Next class today</div>
-          <div className="stat-value" style={{ fontSize: 24 }}>{nextToday.subject}</div>
-          <p className="muted" style={{ margin: 0 }}>Starts {nextToday.start} ({fmtCountdown((toMin(nextToday.start) as number) - nowMin)}){nextToday.room ? ` · ${nextToday.room}` : ""}{nextToday.faculty ? ` · ${nextToday.faculty}` : ""}</p>
+          <div className="text-sm font-medium text-muted-foreground">Next class today</div>
+          <div className="mt-1 text-2xl font-bold tracking-tight tabular-nums" style={{ fontSize: 24 }}>{nextToday.subject}</div>
+          <p className="text-muted-foreground" style={{ margin: 0 }}>Starts {nextToday.start} ({fmtCountdown((toMin(nextToday.start) as number) - nowMin)}){nextToday.room ? ` · ${nextToday.room}` : ""}{nextToday.faculty ? ` · ${nextToday.faculty}` : ""}</p>
         </> : <>
-          <div className="stat-label">No more classes today</div>
-          <div className="stat-value" style={{ fontSize: 24 }}>{nextTomorrow ? `Tomorrow: ${nextTomorrow.subject}` : "Enjoy your day"}</div>
-          {nextTomorrow && <p className="muted" style={{ margin: 0 }}>{tomorrowName} {nextTomorrow.start}{nextTomorrow.room ? ` · ${nextTomorrow.room}` : ""}</p>}
+          <div className="text-sm font-medium text-muted-foreground">No more classes today</div>
+          <div className="mt-1 text-2xl font-bold tracking-tight tabular-nums" style={{ fontSize: 24 }}>{nextTomorrow ? `Tomorrow: ${nextTomorrow.subject}` : "Enjoy your day"}</div>
+          {nextTomorrow && <p className="text-muted-foreground" style={{ margin: 0 }}>{tomorrowName} {nextTomorrow.start}{nextTomorrow.room ? ` · ${nextTomorrow.room}` : ""}</p>}
         </>}
       </div>
     )}
 
-    <div className="day-picker" role="tablist" aria-label="Choose day">
+    <div className="flex flex-wrap gap-2 mb-4" role="tablist" aria-label="Choose day">
       {DAYS.map(d => (
         <button key={d} type="button" role="tab" aria-selected={day === d}
-          className={`btn${day === d ? " primary" : ""}`} onClick={() => setSelected(d)}>
+          className={`inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 h-9 px-4 py-2 border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground${day === d ? "!bg-primary !text-primary-foreground shadow hover:!bg-primary/90 border-transparent" : ""}}`} onClick={() => setSelected(d)}>
           {d.slice(0, 3)}{d === todayName ? " •" : ""}
         </button>
       ))}
     </div>
 
-    {!days && !error && <div className="card"><p className="muted" style={{ margin: 0 }}>Loading timetable…</p></div>}
+    {!days && !error && <div className="rounded-xl border bg-card text-card-foreground shadow p-6"><p className="text-muted-foreground" style={{ margin: 0 }}>Loading timetable…</p></div>}
     {days && (
-      <div className="card">
-        <h2>{day}{isToday && <span className="badge blue" style={{ marginLeft: 8 }}>Today</span>}</h2>
-        {daySlots.length === 0 && <p className="muted" style={{ margin: 0 }}>No classes scheduled.</p>}
+      <div className="rounded-xl border bg-card text-card-foreground shadow p-6">
+        <h2 className="text-lg font-semibold tracking-tight">{day}{isToday && <span className="inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold bg-secondary text-secondary-foreground" style={{ marginLeft: 8 }}>Today</span>}</h2>
+        {daySlots.length === 0 && <p className="text-muted-foreground" style={{ margin: 0 }}>No classes scheduled.</p>}
         {daySlots.map((s, i) => {
           const a = toMin(s.start), b = toMin(s.end);
           const live = isToday && a !== null && b !== null && nowMin >= a && nowMin < b;
           const done = isToday && b !== null && nowMin >= b;
           return (
-            <div className={`slot${live ? " live" : ""}`} key={i} style={done ? { opacity: .55 } : undefined}>
-              <div className="row spread wrap">
+            <div className={`mb-2 rounded-lg border p-3${live ? "live" : ""}}`} key={i} style={done ? { opacity: .55 } : undefined}>
+              <div className="flex items-center gap-3 justify-between flex-wrap">
                 <strong>{s.subject}</strong>
-                {live && <span className="badge status-safe">● Live now</span>}
-                {done && <span className="badge">Done</span>}
+                {live && <span className="inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold bg-secondary text-secondary-foreground !bg-emerald-500/10 !text-emerald-700 dark:!text-emerald-400 border-emerald-500/30">● Live now</span>}
+                {done && <span className="inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold bg-secondary text-secondary-foreground">Done</span>}
               </div>
-              <div className="muted small">{s.start}{s.end ? `–${s.end}` : ""}{s.room ? ` · ${s.room}` : ""}{s.faculty ? ` · ${s.faculty}` : ""}</div>
+              <div className="text-muted-foreground text-sm">{s.start}{s.end ? `–${s.end}` : ""}{s.room ? ` · ${s.room}` : ""}{s.faculty ? ` · ${s.faculty}` : ""}</div>
             </div>
           );
         })}
-        <p className="muted small" style={{ marginBottom: 0 }}>Full week: <Link href="/timetable" style={{ textDecoration: "underline" }}>weekly timetable</Link> · Build your own in <Link href="/manual" style={{ textDecoration: "underline" }}>Manual Mode</Link>.</p>
+        <p className="text-muted-foreground text-sm" style={{ marginBottom: 0 }}>Full week: <Link href="/timetable" style={{ textDecoration: "underline" }}>weekly timetable</Link> · Build your own in <Link href="/manual" style={{ textDecoration: "underline" }}>Manual Mode</Link>.</p>
       </div>
     )}
   </>);
